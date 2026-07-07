@@ -1,0 +1,89 @@
+public class Main {
+    public static void main(String[] args) {
+
+        LibraryBook book = new LibraryBook();
+
+        book.set_bookId(101);
+        book.set_title("Java Programming");
+        book.set_author("James Gosling");
+
+        book.issueBook("Yash");
+        book.issueBook("Monu");
+        book.returnBook();
+        book.returnBook();
+        book.issueBook("Rahul");
+    }
+}
+
+class LibraryBook {
+
+    int bookId;
+    String title;
+    String author;
+    boolean isIssued;
+    String issuedTo;
+
+    int get_bookId() {
+        return this.bookId;
+    }
+
+    void set_bookId(int bookId) {
+        this.bookId = bookId;
+    }
+
+    String get_title() {
+        return this.title;
+    }
+
+    void set_title(String title) {
+        this.title = title;
+    }
+
+    String get_author() {
+        return this.author;
+    }
+
+    void set_author(String author) {
+        this.author = author;
+    }
+
+    boolean get_isIssued() {
+        return this.isIssued;
+    }
+
+    void set_isIssued(boolean isIssued) {
+        this.isIssued = isIssued;
+    }
+
+    String get_issuedTo() {
+        return this.issuedTo;
+    }
+
+    void set_issuedTo(String issuedTo) {
+        this.issuedTo = issuedTo;
+    }
+
+    void issueBook(String studentName) {
+
+        if (!this.isIssued) {
+            this.isIssued = true;
+            this.issuedTo = studentName;
+
+            System.out.println("Book issued successfully to " + studentName);
+        } else {
+            System.out.println("Book is already issued to " + this.issuedTo);
+        }
+    }
+
+    void returnBook() {
+
+        if (this.isIssued) {
+            System.out.println("Book returned successfully by " + this.issuedTo);
+
+            this.isIssued = false;
+            this.issuedTo = "";
+        } else {
+            System.out.println("Book is already available in the library.");
+        }
+    }
+}

@@ -1,0 +1,105 @@
+/******************************************************************************
+
+                            Online Java Compiler.
+                Code, Compile, Run and Debug java program online.
+Write your code in this editor and press "Run" button to execute it.
+Create a class named Student.
+
+Fields
+rollNumber
+name
+age
+course
+marks
+Create
+Getters and setters for all fields.
+Methods
+addMarks(int marks) - Add marks to the existing marks.
+displayResult() - Print:
+Student Name
+Marks
+Grade
+90+ → A
+75-89 → B
+60-74 → C
+Below 60 → Fail
+
+Test the class from the Main class.
+*******************************************************************************/
+
+public class Main
+{
+	public static void main(String[] args) {
+		System.out.println("Hello World");
+		Student student = new Student();
+            student.set_name("Yash Hardia");
+            student.set_age(31);
+            student.set_marks(40);
+            
+            student.addMarks(30);
+            student.addMarks(40);
+            student.displayResult(student.get_marks());
+	}
+}
+
+class Student{
+    int roll_number;
+    int age;
+    String name;
+    String course;
+    float marks;
+
+    int get_roll_number(){
+        return this.roll_number;
+    }
+    void set_roll_number(int roll_number){
+        this.roll_number = roll_number;
+    }
+    int get_age(){
+        return this.age;
+    }
+    void set_age(int age){
+        this.age = age;
+    }
+    String get_name(){
+        return this.name;
+    }
+    void set_name(String name){
+        this.name = name;
+    }
+    String get_course(){
+        return this.course;
+    }
+    void set_course(String course){
+        this.course = course;
+    }
+    float get_marks(){
+        return this.marks;
+    }
+    void set_marks(float marks){
+        this.marks = marks;
+    }
+    
+    void addMarks(int marks){
+        if(marks > 100){
+            throw new Error("Marks cannot be more than 100");
+        }
+        this.marks+=marks;
+    }
+    
+    void displayResult(float marks){
+        String grade;
+        switch(true){
+            case marks > 90:
+                grade = "A";
+            case marks >= 75 && marks <= 89:
+                grade = "B";
+            case marks >= 60 && marks <= 74:
+                grade = "C";
+            case marks > 90:
+                grade = "Monu bhai fail ho gaya";
+        }
+        System.out.println("Student Name: "+this.name);
+        System.out.println("Grade: "+grade);
+    }
+}
